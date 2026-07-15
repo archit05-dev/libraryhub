@@ -1,5 +1,6 @@
 package com.archit.libraryhub.service;
 
+import com.archit.libraryhub.dto.LoginRequest;
 import com.archit.libraryhub.dto.UserRegistrationRequest;
 import com.archit.libraryhub.entity.User;
 import com.archit.libraryhub.enums.Role;
@@ -34,4 +35,10 @@ public class UserService {
         userRepository.save(user);
 
     }
+
+    public void loginUser(LoginRequest request){
+
+    }
+
+
 }

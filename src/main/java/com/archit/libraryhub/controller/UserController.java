@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 
+import com.archit.libraryhub.dto.LoginRequest;
 import com.archit.libraryhub.dto.UserRegistrationRequest;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +25,14 @@ public class UserController {
     public void registerUser(@RequestBody UserRegistrationRequest request) {
 
         userService.registerUser(request);
+
+    }
+
+
+    @PostMapping("/login")
+    public void loginUser(@RequestBody LoginRequest request) {
+
+        userService.loginUser(request);
 
     }
 
