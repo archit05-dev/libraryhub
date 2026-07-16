@@ -1,6 +1,7 @@
 package com.archit.libraryhub.controller;
 
 import com.archit.libraryhub.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -19,7 +20,7 @@ public class UserController {
 
 
     @PostMapping("/register")
-    public void registerUser(@RequestBody UserRegistrationRequest request) {
+    public void registerUser(@Valid @RequestBody UserRegistrationRequest request) {
 
         userService.registerUser(request);
 
