@@ -1,14 +1,11 @@
 package com.archit.libraryhub.controller;
 
 import com.archit.libraryhub.service.UserService;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import com.archit.libraryhub.dto.LoginRequest;
 import com.archit.libraryhub.dto.UserRegistrationRequest;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/users")
@@ -34,6 +31,12 @@ public class UserController {
 
         return userService.loginUser(request);
 
+    }
+
+
+    @GetMapping("/test")
+    public String test() {
+        return "JWT Authentication Working!";
     }
 
 }
