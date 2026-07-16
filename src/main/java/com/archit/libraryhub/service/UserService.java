@@ -6,6 +6,7 @@ import com.archit.libraryhub.entity.User;
 import com.archit.libraryhub.enums.Role;
 
 import com.archit.libraryhub.repository.UserRepository;
+import com.archit.libraryhub.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,9 +18,12 @@ public class UserService {
 
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    private final JwtService jwtService;
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     public void registerUser(UserRegistrationRequest request){
@@ -40,7 +44,7 @@ public class UserService {
 
     }
 
-    public void loginUser(LoginRequest request){
+    public String loginUser(LoginRequest request){
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(()-> new RuntimeException("User not found"));
@@ -49,6 +53,7 @@ public class UserService {
         {
             throw new RuntimeException("Invalid password");
         }
+        return jwtService.generateToken(user.getEmail());
     }
 
 

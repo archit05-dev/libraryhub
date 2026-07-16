@@ -30,9 +30,9 @@ public class UserController {
 
 
     @PostMapping("/login")
-    public void loginUser(@RequestBody LoginRequest request) {
+    public String loginUser(@RequestBody LoginRequest request) {
 
-        userService.loginUser(request);
+        return userService.loginUser(request);
 
     }
 
