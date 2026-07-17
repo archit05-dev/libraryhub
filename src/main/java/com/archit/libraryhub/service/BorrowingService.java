@@ -10,7 +10,12 @@ import com.archit.libraryhub.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Service
@@ -131,5 +136,41 @@ public class BorrowingService {
         return response;
     }
 
+
+    public List<BorrowHistoryResponse> getBorrowHistory() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        User user = (User) authentication.getPrincipal();
+
+        List<BorrowRecord> borrowRecords =
+                borrowRecordRepository.findByUser(user);
+
+        List<BorrowHistoryResponse> response = new ArrayList<>();
+
+        for (BorrowRecord borrowRecord : borrowRecords) {
+
+            response.add(mapToBorrowHistoryResponse(borrowRecord));
+
+        }
+
+        return response;
+
+    }
+
+
+    private BorrowHistoryResponse mapToBorrowHistoryResponse(BorrowRecord borrowRecord) {
+
+        BorrowHistoryResponse response = new BorrowHistoryResponse();
+
+        response.setTitle(borrowRecord.getBook().getTitle());
+        response.setAuthor(borrowRecord.getBook().getAuthor());
+        response.setBorrowDate(borrowRecord.getBorrowDate());
+        response.setReturnDate(borrowRecord.getReturnDate());
+        response.setReturned(borrowRecord.isReturned());
+
+        return response;
+    }
 
 }
