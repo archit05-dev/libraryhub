@@ -2,6 +2,9 @@ package com.archit.libraryhub.service;
 
 import com.archit.libraryhub.dto.DeleteBookResponse;
 import com.archit.libraryhub.dto.DeletedBookResponse;
+import com.archit.libraryhub.exception.BadRequestException;
+import com.archit.libraryhub.exception.DuplicateResourceException;
+import com.archit.libraryhub.exception.ResourceNotFoundException;
 import com.archit.libraryhub.repository.BookRepository;
 import org.springframework.stereotype.Service;
 
@@ -73,7 +76,7 @@ public class BookService {
     public BookResponse getBookById(Long id) {
 
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Book not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found"));
 
         return mapToResponse(book);
     }
@@ -81,12 +84,12 @@ public class BookService {
     public BookResponse updateBook(Long id, BookRequest request) {
 
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Book not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found"));
 
         int borrowedCopies = book.getTotalCopies() - book.getAvailableCopies();
 
         if (request.getTotalCopies() < borrowedCopies) {
-            throw new RuntimeException("Cannot reduce total copies below borrowed copies");
+            throw new BadRequestException("Cannot reduce total copies below borrowed copies");
         }
 
         book.setTitle(request.getTitle());
@@ -94,7 +97,7 @@ public class BookService {
 
         if (!book.getIsbn().equals(request.getIsbn())
                 && bookRepository.existsByIsbn(request.getIsbn())) {
-            throw new RuntimeException("Book with this ISBN already exists");
+            throw new DuplicateResourceException("Book with this ISBN already exists");
         }
         book.setIsbn(request.getIsbn());
 
@@ -116,12 +119,12 @@ public class BookService {
     public DeleteBookResponse deleteBook(Long id) {
 
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Book not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found"));
 
         int borrowedCopies = book.getTotalCopies() - book.getAvailableCopies();
 
         if (borrowedCopies > 0) {
-            throw new RuntimeException("Cannot delete book while copies are borrowed");
+            throw new BadRequestException("Cannot delete book while copies are borrowed");
         }
 
         DeletedBookResponse deletedBook = mapToDeletedBook(book);
@@ -146,5 +149,24 @@ public class BookService {
 
             return response;
         }
+
+    public List<BookResponse> searchBooks(String keyword) {
+
+        List<Book> books =
+                bookRepository
+                        .findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCaseOrCategoryContainingIgnoreCase(
+                                keyword,
+                                keyword,
+                                keyword
+                        );
+
+        List<BookResponse> response = new ArrayList<>();
+
+        for (Book book : books) {
+            response.add(mapToResponse(book));
+        }
+
+        return response;
+    }
 
 }

@@ -1,9 +1,6 @@
 package com.archit.libraryhub.controller;
 
-import com.archit.libraryhub.dto.BorrowBookResponse;
-import com.archit.libraryhub.dto.BorrowHistoryResponse;
-import com.archit.libraryhub.dto.BorrowRequest;
-import com.archit.libraryhub.dto.ReturnBookResponse;
+import com.archit.libraryhub.dto.*;
 import com.archit.libraryhub.service.BorrowingService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -34,5 +31,10 @@ public class BorrowingController {
     @GetMapping("/history")
     public List<BorrowHistoryResponse> getBorrowHistory() {
         return borrowingService.getBorrowHistory();
+    }
+
+    @GetMapping("/all")
+    public List<AdminBorrowHistoryResponse> getAllBorrowRecords() {
+        return borrowingService.getAllBorrowRecords();
     }
 }

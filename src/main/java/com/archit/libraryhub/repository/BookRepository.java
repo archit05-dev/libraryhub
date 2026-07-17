@@ -16,4 +16,10 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     List<Book> findByAvailableCopiesGreaterThan(Integer copies);
 
+    List<Book> findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCaseOrCategoryContainingIgnoreCase(
+            String title,
+            String author,
+            String category
+    );
+
 }

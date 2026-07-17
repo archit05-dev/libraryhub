@@ -16,4 +16,6 @@ public interface BorrowRecordRepository extends JpaRepository<BorrowRecord, Long
 
     Optional<BorrowRecord> findByUserAndBookAndReturnedFalse(User user, Book book);
 
+    boolean existsByUserAndReturnedFalse(User user);
+
 }

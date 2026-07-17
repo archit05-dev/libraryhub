@@ -48,4 +48,9 @@ public class BookController {
         return bookService.deleteBook(id);
     }
 
+    @GetMapping("/search")
+    public List<BookResponse> searchBooks(@RequestParam String keyword) {
+        return bookService.searchBooks(keyword);
+    }
+
 }

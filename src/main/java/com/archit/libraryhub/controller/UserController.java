@@ -1,12 +1,12 @@
 package com.archit.libraryhub.controller;
 
+import com.archit.libraryhub.dto.*;
 import com.archit.libraryhub.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 
-import com.archit.libraryhub.dto.LoginRequest;
-import com.archit.libraryhub.dto.UserRegistrationRequest;
+import java.util.List;
 
 @RestController
 @RequestMapping("/users")
@@ -28,16 +28,47 @@ public class UserController {
 
 
     @PostMapping("/login")
-    public String loginUser(@RequestBody LoginRequest request) {
-
+    public LoginResponse loginUser(@RequestBody LoginRequest request) {
         return userService.loginUser(request);
+    }
 
+    @GetMapping
+    public List<UserResponse> getAllUsers() {
+        return userService.getAllUsers();
+    }
+
+    @PutMapping("/{id}/role")
+    public UpdateRoleResponse updateUserRole(
+            @PathVariable Long id,
+            @RequestBody UpdateRoleRequest request) {
+
+        return userService.updateUserRole(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public DeletedUserResponse deleteUser(@PathVariable Long id) {
+        return userService.deleteUser(id);
     }
 
 
     @GetMapping("/test")
     public String test() {
         return "JWT Authentication Working!";
+    }
+
+
+    @PostMapping("/refresh")
+    public RefreshTokenResponse refreshAccessToken(
+            @RequestBody RefreshTokenRequest request) {
+
+        return userService.refreshAccessToken(request);
+    }
+
+    @PostMapping("/logout")
+    public LogoutResponse logout(
+            @RequestBody RefreshTokenRequest request) {
+
+        return userService.logout(request);
     }
 
 }
