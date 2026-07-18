@@ -165,6 +165,8 @@ public class UserService {
         response.setName(user.getName());
         response.setEmail(user.getEmail());
 
+        refreshTokenRepository.deleteByUser(user);
+
         userRepository.delete(user);
 
         return response;

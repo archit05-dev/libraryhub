@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.GET, "/borrow/all")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("ADMIN" , "LIBRARIAN")
 
                         .requestMatchers(HttpMethod.GET, "/books/**").permitAll()
 

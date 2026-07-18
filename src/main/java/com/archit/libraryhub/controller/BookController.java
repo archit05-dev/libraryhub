@@ -8,7 +8,6 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.ArrayList;
 
 @RestController
 @RequestMapping("/books")
@@ -22,7 +21,7 @@ public class BookController {
 
 
     @PostMapping
-    public BookResponse addBook(@RequestBody BookRequest request) {
+    public BookResponse addBook(@Valid @RequestBody BookRequest request) {
         return bookService.addBook(request);
     }
 

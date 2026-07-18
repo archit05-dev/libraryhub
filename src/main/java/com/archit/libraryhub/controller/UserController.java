@@ -28,7 +28,7 @@ public class UserController {
 
 
     @PostMapping("/login")
-    public LoginResponse loginUser(@RequestBody LoginRequest request) {
+    public LoginResponse loginUser(@Valid @RequestBody LoginRequest request) {
         return userService.loginUser(request);
     }
 
@@ -59,14 +59,14 @@ public class UserController {
 
     @PostMapping("/refresh")
     public RefreshTokenResponse refreshAccessToken(
-            @RequestBody RefreshTokenRequest request) {
+            @Valid @RequestBody RefreshTokenRequest request) {
 
         return userService.refreshAccessToken(request);
     }
 
     @PostMapping("/logout")
     public LogoutResponse logout(
-            @RequestBody RefreshTokenRequest request) {
+            @Valid @RequestBody RefreshTokenRequest request) {
 
         return userService.logout(request);
     }

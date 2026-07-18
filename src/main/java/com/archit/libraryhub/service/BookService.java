@@ -26,7 +26,7 @@ public class BookService {
 
     public BookResponse addBook(BookRequest request) {
         if (bookRepository.existsByIsbn(request.getIsbn())) {
-            throw new RuntimeException("Book with this ISBN already exists");
+            throw new DuplicateResourceException("Book with this ISBN already exists");
         }
 
         Book book = new Book();
