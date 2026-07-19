@@ -438,7 +438,7 @@
       ]
     },
     {
-      "name": "User",
+      "name": "Users",
       "item": [
         {
           "name": "Get All Users",
